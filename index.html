@@ -36,29 +36,27 @@
           .querySelectorAll('input[name="status"]:checked')
           .forEach((el) => status.push(el.value));
 
-        const data = {
-          name: name,
-          phone: phone,
-          status: status.join(", "),
-        };
+        // ✅ USE FORMDATA (THIS FIXES CORS)
+        const formData = new FormData();
+        formData.append("name", name);
+        formData.append("phone", phone);
+        formData.append("status", status.join(", "));
 
         fetch(
-          "https://script.google.com/macros/s/AKfycbzXF6R4cEqOPGWTU2C_pt4xNphZym1-bfss1fh4YQOYmxWMA4qOTGqWk4dW6gGHn4sNuA/exec",
+          "https://script.google.com/macros/s/AKfycbzzIJH0XgojmO3-aqSnu4MA8ShbCeVvTwTNeseu8g2-Pyf-kjNNm4mcrBOtumTIBv5rrg/exec",
           {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
+            body: formData,
           },
         )
           .then((res) => res.text())
           .then((res) => {
-            alert("Submitted Successfully");
+            alert("Submitted Successfully ✅");
+            document.getElementById("form").reset();
             console.log(res);
           })
           .catch((err) => {
-            alert("Error");
+            alert("Error ❌");
             console.error(err);
           });
       });
