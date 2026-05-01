@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Working Form</title>
+  </head>
+  <body>
+    <h2>Test Form</h2>
+
+    <form id="form">
+      <input type="text" id="name" placeholder="Name" required /><br /><br />
+      <input type="text" id="phone" placeholder="Phone" required /><br /><br />
+
+      <label
+        ><input type="checkbox" value="Working" name="status" /> Working</label
+      ><br />
+      <label
+        ><input type="checkbox" value="Not Working" name="status" /> Not
+        Working</label
+      ><br />
+      <label
+        ><input type="checkbox" value="Missing" name="status" /> Missing</label
+      ><br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      document.getElementById("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+
+        let status = [];
+        document
+          .querySelectorAll('input[name="status"]:checked')
+          .forEach((el) => status.push(el.value));
+
+        const data = {
+          name: name,
+          phone: phone,
+          status: status.join(", "),
+        };
+
+        fetch(
+          "https://script.google.com/macros/s/AKfycbzXF6R4cEqOPGWTU2C_pt4xNphZym1-bfss1fh4YQOYmxWMA4qOTGqWk4dW6gGHn4sNuA/exec",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          },
+        )
+          .then((res) => res.text())
+          .then((res) => {
+            alert("Submitted Successfully");
+            console.log(res);
+          })
+          .catch((err) => {
+            alert("Error");
+            console.error(err);
+          });
+      });
+    </script>
+  </body>
+</html>
